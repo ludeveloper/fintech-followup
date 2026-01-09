@@ -18,6 +18,7 @@ import {
 import { getErrorMessage } from "../../../shared/api/errors"
 import { ErrorState } from "../../../shared/ui/ErrorState"
 import { Skeleton } from "../../../shared/ui/Skeleton"
+import { formatCurrency, formatPercent } from "../../../shared/lib/formatters"
 
 export function DashboardPage() {
   const overviewQuery = useQuery({
@@ -111,9 +112,15 @@ export function DashboardPage() {
                 <StatCard
                   key={card.id}
                   label={card.label}
-                  value={String(card.value)}
-                  change={`${card.change}%`}
-                  intent={card.change >= 0 ? "positive" : "negative"}
+                  value={formatCurrency(card.value)}
+                  change={formatPercent(card.change)}
+                  intent={
+                    card.change === 0
+                      ? "neutral"
+                      : card.change > 0
+                        ? "positive"
+                        : "negative"
+                  }
                 />
               ))
             )}

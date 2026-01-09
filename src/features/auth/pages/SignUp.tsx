@@ -70,7 +70,11 @@ export function SignUpPage() {
       footerAction="Sign in"
       footerTo="/sign-in"
     >
-      <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
+      <form
+        className="space-y-5"
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+      >
         <fieldset className="space-y-4" disabled={isWorking}>
           <InputField
             id="name"

@@ -28,7 +28,7 @@ export function InputField({
           props.disabled && "bg-ink-50 text-ink-400",
           className,
         )}
-        aria-invalid={error ? "true" : "false"}
+        aria-invalid={Boolean(error)}
         aria-describedby={messageId}
         {...props}
       />

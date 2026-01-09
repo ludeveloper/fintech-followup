@@ -1,4 +1,5 @@
 import type { ScheduledTransfer } from "../../../shared/types/dashboard"
+import { formatCurrency, formatDate } from "../../../shared/lib/formatters"
 
 type ScheduledTransfersProps = {
   transfers: ScheduledTransfer[]
@@ -19,25 +20,33 @@ export function ScheduledTransfers({ transfers }: ScheduledTransfersProps) {
         </button>
       </div>
       <div className="mt-6 space-y-4">
-        {transfers.map((transfer) => (
-          <div
-            key={transfer.id}
-            className="flex items-center justify-between rounded-2xl border border-ink-100 px-4 py-3"
-          >
-            <div>
-              <p className="text-sm font-semibold text-ink-800">
-                {transfer.name}
-              </p>
-              <p className="mt-1 text-xs text-ink-400">{transfer.date}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-sm font-semibold text-ink-800">
-                {transfer.amount}
-              </p>
-              <p className="mt-1 text-xs text-ink-400">{transfer.status}</p>
-            </div>
+        {transfers.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-ink-100 p-6 text-center text-sm text-ink-400">
+            No upcoming transfers scheduled.
           </div>
-        ))}
+        ) : (
+          transfers.map((transfer) => (
+            <div
+              key={transfer.id}
+              className="flex items-center justify-between rounded-2xl border border-ink-100 px-4 py-3"
+            >
+              <div>
+                <p className="text-sm font-semibold text-ink-800">
+                  {transfer.name}
+                </p>
+                <p className="mt-1 text-xs text-ink-400">
+                  {formatDate(transfer.date)}
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="text-sm font-semibold text-ink-800">
+                  {formatCurrency(transfer.amount)}
+                </p>
+                <p className="mt-1 text-xs text-ink-400">{transfer.status}</p>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </section>
   )

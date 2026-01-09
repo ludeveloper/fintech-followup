@@ -1,5 +1,10 @@
 import type { WorkingCapitalPoint } from "../../../shared/types/dashboard"
 import {
+  formatCompactCurrency,
+  formatCurrency,
+  formatShortDate,
+} from "../../../shared/lib/formatters"
+import {
   Area,
   AreaChart,
   ResponsiveContainer,
@@ -41,35 +46,57 @@ export function WorkingCapitalChart({ data }: WorkingCapitalChartProps) {
           Expenses
         </div>
       </div>
-      <div className="mt-6 h-64">
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={data}>
-            <XAxis dataKey="date" tickLine={false} axisLine={false} />
-            <YAxis tickLine={false} axisLine={false} width={40} />
-            <Tooltip
-              contentStyle={{
-                borderRadius: 16,
-                border: "1px solid #e2e8f0",
-                fontSize: 12,
-              }}
-            />
-            <Area
-              type="monotone"
-              dataKey="income"
-              stroke="#10b981"
-              fill="rgba(16, 185, 129, 0.2)"
-              strokeWidth={2}
-            />
-            <Area
-              type="monotone"
-              dataKey="expenses"
-              stroke="#f97316"
-              fill="rgba(249, 115, 22, 0.2)"
-              strokeWidth={2}
-            />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
+      {data.length === 0 ? (
+        <div className="mt-10 rounded-2xl border border-dashed border-ink-100 p-6 text-center text-sm text-ink-400">
+          No cash activity for this range yet.
+        </div>
+      ) : (
+        <div className="mt-6 h-64">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={data}>
+              <XAxis
+                dataKey="date"
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={formatShortDate}
+              />
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                width={56}
+                tickFormatter={formatCompactCurrency}
+              />
+              <Tooltip
+                contentStyle={{
+                  borderRadius: 16,
+                  border: "1px solid #e2e8f0",
+                  fontSize: 12,
+                }}
+                formatter={(value) =>
+                  formatCurrency(
+                    typeof value === "number" ? value : Number(value),
+                  )
+                }
+                labelFormatter={formatShortDate}
+              />
+              <Area
+                type="monotone"
+                dataKey="income"
+                stroke="#10b981"
+                fill="rgba(16, 185, 129, 0.2)"
+                strokeWidth={2}
+              />
+              <Area
+                type="monotone"
+                dataKey="expenses"
+                stroke="#f97316"
+                fill="rgba(249, 115, 22, 0.2)"
+                strokeWidth={2}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      )}
     </section>
   )
 }

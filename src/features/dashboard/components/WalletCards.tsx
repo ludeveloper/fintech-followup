@@ -1,4 +1,5 @@
 import type { Wallet } from "../../../shared/types/dashboard"
+import { formatCurrency } from "../../../shared/lib/formatters"
 
 const accents = [
   "from-jade-500/30 via-jade-500/10 to-transparent",
@@ -23,29 +24,35 @@ export function WalletCards({ wallets }: WalletCardsProps) {
         </button>
       </div>
       <div className="mt-6 space-y-4">
-        {wallets.map((wallet, index) => (
-          <div
-            key={wallet.id}
-            className="relative overflow-hidden rounded-2xl border border-ink-100 bg-gradient-to-br p-4 shadow-sm"
-          >
-            <div
-              className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${
-                accents[index % accents.length]
-              }`}
-            />
-            <div className="relative">
-              <p className="text-xs uppercase tracking-[0.3em] text-ink-400">
-                {wallet.name}
-              </p>
-              <p className="mt-4 text-xl font-semibold text-ink-900">
-                {wallet.balance}
-              </p>
-              <p className="mt-2 text-xs text-ink-400">
-                **** {wallet.lastFour}
-              </p>
-            </div>
+        {wallets.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-ink-100 p-6 text-center text-sm text-ink-400">
+            No wallets connected yet.
           </div>
-        ))}
+        ) : (
+          wallets.map((wallet, index) => (
+            <div
+              key={wallet.id}
+              className="relative overflow-hidden rounded-2xl border border-ink-100 bg-gradient-to-br p-4 shadow-sm"
+            >
+              <div
+                className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${
+                  accents[index % accents.length]
+                }`}
+              />
+              <div className="relative">
+                <p className="text-xs uppercase tracking-[0.3em] text-ink-400">
+                  {wallet.name}
+                </p>
+                <p className="mt-4 text-xl font-semibold text-ink-900">
+                  {formatCurrency(wallet.balance)}
+                </p>
+                <p className="mt-2 text-xs text-ink-400">
+                  **** {wallet.lastFour}
+                </p>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </section>
   )

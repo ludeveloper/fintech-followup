@@ -1,6 +1,17 @@
+import { useNavigate } from "react-router-dom"
+import toast from "react-hot-toast"
 import { Button } from "../../../shared/ui/Button"
+import { clearAuthToken } from "../../../shared/lib/auth"
 
 export function TopBar() {
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    clearAuthToken()
+    toast.success("Signed out.")
+    navigate("/sign-in", { replace: true })
+  }
+
   return (
     <header className="flex items-center justify-between gap-6">
       <div>
@@ -19,6 +30,9 @@ export function TopBar() {
           <span className="h-2 w-2 rounded-full bg-jade-400" />
           Last 7 days
         </div>
+        <Button variant="secondary" onClick={handleLogout}>
+          Log out
+        </Button>
         <Button>New transfer</Button>
       </div>
     </header>
