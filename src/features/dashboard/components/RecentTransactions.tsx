@@ -1,39 +1,10 @@
-const transactions = [
-  {
-    id: "TRX-1093",
-    date: "Oct 17, 2025",
-    vendor: "Bluebeam Payroll",
-    account: "Operating wallet",
-    status: "Cleared",
-    amount: "-$32,455.00",
-  },
-  {
-    id: "TRX-1092",
-    date: "Oct 16, 2025",
-    vendor: "Stripe payouts",
-    account: "Receivables",
-    status: "Settling",
-    amount: "+$48,920.00",
-  },
-  {
-    id: "TRX-1091",
-    date: "Oct 16, 2025",
-    vendor: "Dropbox annual",
-    account: "Operating wallet",
-    status: "Cleared",
-    amount: "-$8,200.00",
-  },
-  {
-    id: "TRX-1090",
-    date: "Oct 15, 2025",
-    vendor: "Nova Retail",
-    account: "Revenue",
-    status: "Cleared",
-    amount: "+$22,140.00",
-  },
-]
+import type { Transaction } from "../../../shared/types/dashboard"
 
-export function RecentTransactions() {
+type RecentTransactionsProps = {
+  transactions: Transaction[]
+}
+
+export function RecentTransactions({ transactions }: RecentTransactionsProps) {
   return (
     <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card">
       <div className="flex items-center justify-between">

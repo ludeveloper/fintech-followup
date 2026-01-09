@@ -1,3 +1,4 @@
+import type { WorkingCapitalPoint } from "../../../shared/types/dashboard"
 import {
   Area,
   AreaChart,
@@ -7,17 +8,11 @@ import {
   YAxis,
 } from "recharts"
 
-const data = [
-  { day: "Mon", income: 42000, expenses: 31000 },
-  { day: "Tue", income: 46000, expenses: 36000 },
-  { day: "Wed", income: 52000, expenses: 28000 },
-  { day: "Thu", income: 48000, expenses: 34000 },
-  { day: "Fri", income: 56000, expenses: 41000 },
-  { day: "Sat", income: 61000, expenses: 45000 },
-  { day: "Sun", income: 58000, expenses: 39000 },
-]
+type WorkingCapitalChartProps = {
+  data: WorkingCapitalPoint[]
+}
 
-export function WorkingCapitalChart() {
+export function WorkingCapitalChart({ data }: WorkingCapitalChartProps) {
   return (
     <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -49,7 +44,7 @@ export function WorkingCapitalChart() {
       <div className="mt-6 h-64">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data}>
-            <XAxis dataKey="day" tickLine={false} axisLine={false} />
+            <XAxis dataKey="date" tickLine={false} axisLine={false} />
             <YAxis tickLine={false} axisLine={false} width={40} />
             <Tooltip
               contentStyle={{

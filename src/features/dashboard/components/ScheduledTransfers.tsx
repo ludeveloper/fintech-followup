@@ -1,25 +1,10 @@
-const transfers = [
-  {
-    name: "Cloud hosting invoice",
-    date: "Oct 19, 2025",
-    amount: "-$18,400.00",
-    status: "Scheduled",
-  },
-  {
-    name: "Series B interest payout",
-    date: "Oct 21, 2025",
-    amount: "-$9,840.00",
-    status: "Queued",
-  },
-  {
-    name: "Partner rebate",
-    date: "Oct 22, 2025",
-    amount: "+$6,240.00",
-    status: "Incoming",
-  },
-]
+import type { ScheduledTransfer } from "../../../shared/types/dashboard"
 
-export function ScheduledTransfers() {
+type ScheduledTransfersProps = {
+  transfers: ScheduledTransfer[]
+}
+
+export function ScheduledTransfers({ transfers }: ScheduledTransfersProps) {
   return (
     <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card">
       <div className="flex items-center justify-between">
@@ -36,7 +21,7 @@ export function ScheduledTransfers() {
       <div className="mt-6 space-y-4">
         {transfers.map((transfer) => (
           <div
-            key={transfer.name}
+            key={transfer.id}
             className="flex items-center justify-between rounded-2xl border border-ink-100 px-4 py-3"
           >
             <div>

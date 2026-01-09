@@ -1,25 +1,16 @@
-const wallets = [
-  {
-    name: "Operating wallet",
-    balance: "$84,302.12",
-    number: "**** 4208",
-    accent: "from-jade-500/30 via-jade-500/10 to-transparent",
-  },
-  {
-    name: "Tax reserve",
-    balance: "$19,445.78",
-    number: "**** 1109",
-    accent: "from-sunset-500/30 via-sunset-500/10 to-transparent",
-  },
-  {
-    name: "Payroll",
-    balance: "$42,930.55",
-    number: "**** 7714",
-    accent: "from-ink-500/30 via-ink-500/10 to-transparent",
-  },
+import type { Wallet } from "../../../shared/types/dashboard"
+
+const accents = [
+  "from-jade-500/30 via-jade-500/10 to-transparent",
+  "from-sunset-500/30 via-sunset-500/10 to-transparent",
+  "from-ink-500/30 via-ink-500/10 to-transparent",
 ]
 
-export function WalletCards() {
+type WalletCardsProps = {
+  wallets: Wallet[]
+}
+
+export function WalletCards({ wallets }: WalletCardsProps) {
   return (
     <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card">
       <div className="flex items-center justify-between">
@@ -32,13 +23,15 @@ export function WalletCards() {
         </button>
       </div>
       <div className="mt-6 space-y-4">
-        {wallets.map((wallet) => (
+        {wallets.map((wallet, index) => (
           <div
-            key={wallet.name}
+            key={wallet.id}
             className="relative overflow-hidden rounded-2xl border border-ink-100 bg-gradient-to-br p-4 shadow-sm"
           >
             <div
-              className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${wallet.accent}`}
+              className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${
+                accents[index % accents.length]
+              }`}
             />
             <div className="relative">
               <p className="text-xs uppercase tracking-[0.3em] text-ink-400">
@@ -47,7 +40,9 @@ export function WalletCards() {
               <p className="mt-4 text-xl font-semibold text-ink-900">
                 {wallet.balance}
               </p>
-              <p className="mt-2 text-xs text-ink-400">{wallet.number}</p>
+              <p className="mt-2 text-xs text-ink-400">
+                **** {wallet.lastFour}
+              </p>
             </div>
           </div>
         ))}

@@ -53,6 +53,14 @@ export default {
         "hero-glow":
           "radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.25), transparent 55%), radial-gradient(circle at 80% 0%, rgba(249, 115, 22, 0.2), transparent 45%)",
       },
+      keyframes: {
+        shimmer: {
+          "100%": { transform: "translateX(100%)" },
+        },
+      },
+      animation: {
+        shimmer: "shimmer 1.6s infinite",
+      },
     },
   },
   plugins: [],
