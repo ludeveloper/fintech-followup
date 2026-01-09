@@ -8,7 +8,7 @@ import { AuthLayout } from "../components/AuthLayout"
 import { InputField } from "../../../shared/ui/InputField"
 import { Button } from "../../../shared/ui/Button"
 import { signInWithEmail } from "../api/authService"
-import { setAuthToken } from "../../../shared/lib/auth"
+import { setAuthToken } from "../../../shared/utils/auth"
 import { getErrorMessage } from "../../../shared/api/errors"
 
 const signInSchema = z.object({

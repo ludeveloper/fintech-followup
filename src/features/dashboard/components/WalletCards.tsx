@@ -1,5 +1,5 @@
 import type { Wallet } from "../../../shared/types/dashboard"
-import { formatCurrency } from "../../../shared/lib/formatters"
+import { formatCurrency } from "../../../shared/utils/formatters"
 
 const accents = [
   "from-jade-500/30 via-jade-500/10 to-transparent",

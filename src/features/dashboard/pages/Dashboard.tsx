@@ -18,7 +18,7 @@ import {
 import { getErrorMessage } from "../../../shared/api/errors"
 import { ErrorState } from "../../../shared/ui/ErrorState"
 import { Skeleton } from "../../../shared/ui/Skeleton"
-import { formatCurrency, formatPercent } from "../../../shared/lib/formatters"
+import { formatCurrency, formatPercent } from "../../../shared/utils/formatters"
 
 export function DashboardPage() {
   const overviewQuery = useQuery({

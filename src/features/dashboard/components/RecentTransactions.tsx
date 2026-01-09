@@ -1,5 +1,5 @@
 import type { Transaction } from "../../../shared/types/dashboard"
-import { formatCurrency, formatDate } from "../../../shared/lib/formatters"
+import { formatCurrency, formatDate } from "../../../shared/utils/formatters"
 
 type RecentTransactionsProps = {
   transactions: Transaction[]

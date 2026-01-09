@@ -3,7 +3,7 @@ import {
   formatCompactCurrency,
   formatCurrency,
   formatShortDate,
-} from "../../../shared/lib/formatters"
+} from "../../../shared/utils/formatters"
 import {
   Area,
   AreaChart,

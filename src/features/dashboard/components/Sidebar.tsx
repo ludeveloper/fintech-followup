@@ -1,11 +1,18 @@
 import clsx from "clsx"
+import {
+  BarChart3,
+  LayoutGrid,
+  Settings,
+  Wallet,
+  ArrowLeftRight,
+} from "lucide-react"
 
 const navigation = [
-  { label: "Dashboard", active: true },
-  { label: "Wallets", active: false },
-  { label: "Transfers", active: false },
-  { label: "Analytics", active: false },
-  { label: "Settings", active: false },
+  { label: "Dashboard", active: true, icon: LayoutGrid },
+  { label: "Wallets", active: false, icon: Wallet },
+  { label: "Transfers", active: false, icon: ArrowLeftRight },
+  { label: "Analytics", active: false, icon: BarChart3 },
+  { label: "Settings", active: false, icon: Settings },
 ]
 
 export function Sidebar() {
@@ -32,7 +39,10 @@ export function Sidebar() {
             )}
             aria-current={item.active ? "page" : undefined}
           >
-            {item.label}
+            <span className="flex items-center gap-3">
+              <item.icon className="h-4 w-4" aria-hidden="true" />
+              {item.label}
+            </span>
             <span
               className={clsx(
                 "h-2 w-2 rounded-full",

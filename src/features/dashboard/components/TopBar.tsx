@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom"
 import toast from "react-hot-toast"
+import { LogOut, Plus } from "lucide-react"
 import { Button } from "../../../shared/ui/Button"
-import { clearAuthToken } from "../../../shared/lib/auth"
+import { clearAuthToken } from "../../../shared/utils/auth"
 
 export function TopBar() {
   const navigate = useNavigate()
@@ -30,10 +31,16 @@ export function TopBar() {
           <span className="h-2 w-2 rounded-full bg-jade-400" />
           Last 7 days
         </div>
-        <Button variant="secondary" onClick={handleLogout}>
+        <Button
+          variant="secondary"
+          onClick={handleLogout}
+          icon={<LogOut className="h-4 w-4" aria-hidden="true" />}
+        >
           Log out
         </Button>
-        <Button>New transfer</Button>
+        <Button icon={<Plus className="h-4 w-4" aria-hidden="true" />}>
+          New transfer
+        </Button>
       </div>
     </header>
   )

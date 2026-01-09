@@ -2,7 +2,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom"
 import { SignInPage } from "../features/auth/pages/SignIn"
 import { SignUpPage } from "../features/auth/pages/SignUp"
 import { DashboardPage } from "../features/dashboard/pages/Dashboard"
-import { isAuthenticated } from "../shared/lib/auth"
+import { isAuthenticated } from "../shared/utils/auth"
 
 function PublicOnlyRoute() {
   return isAuthenticated() ? <Navigate to="/dashboard" replace /> : <Outlet />

@@ -1,4 +1,4 @@
-import { getAuthToken } from "../lib/auth"
+import { getAuthToken } from "../utils/auth"
 import { ApiError, normalizeApiError } from "./errors"
 
 const API_BASE_URL =
