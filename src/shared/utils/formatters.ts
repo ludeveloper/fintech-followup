@@ -1,26 +1,5 @@
-const currencyFormatter = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-})
-
-const compactCurrencyFormatter = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  notation: "compact",
-  maximumFractionDigits: 1,
-})
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "2-digit",
-  year: "numeric",
-})
-
-const shortDateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-})
+import { formatDate as formatBaseDate } from "./formatDate"
+import { formatMoney } from "./formatMoney"
 
 const percentFormatter = new Intl.NumberFormat("en-US", {
   style: "percent",
@@ -29,27 +8,25 @@ const percentFormatter = new Intl.NumberFormat("en-US", {
 })
 
 export function formatCurrency(value: number) {
-  return currencyFormatter.format(value)
+  return formatMoney(value)
 }
 
 export function formatCompactCurrency(value: number) {
-  return compactCurrencyFormatter.format(value)
+  return formatMoney(value, "USD", "en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  })
 }
 
 export function formatDate(value: string) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) {
-    return value
-  }
-  return dateFormatter.format(date)
+  return formatBaseDate(value)
 }
 
 export function formatShortDate(value: string) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) {
-    return value
-  }
-  return shortDateFormatter.format(date)
+  return formatBaseDate(value, "en-US", {
+    month: "short",
+    day: "numeric",
+  })
 }
 
 export function formatPercent(value: number) {

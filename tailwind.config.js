@@ -20,6 +20,18 @@ export default {
           800: "#2b3b59",
           900: "#232f47",
         },
+        primary: {
+          50: "#f7fee7",
+          100: "#ecfccb",
+          200: "#d9f99d",
+          300: "#bef264",
+          400: "#a3e635",
+          500: "#84cc16",
+          600: "#65a30d",
+          700: "#4d7c0f",
+          800: "#3f6212",
+          900: "#365314",
+        },
         jade: {
           50: "#ecfdf5",
           100: "#d1fae5",
@@ -44,10 +56,14 @@ export default {
           800: "#9a3412",
           900: "#7c2d12",
         },
+        surface: "#f1f5f9",
       },
       boxShadow: {
         "soft-lg": "0 24px 60px -32px rgba(15, 23, 42, 0.6)",
-        "card": "0 18px 40px -30px rgba(15, 23, 42, 0.5)",
+        "card": "0 18px 45px -30px rgba(15, 23, 42, 0.35)",
+      },
+      borderRadius: {
+        card: "24px",
       },
       backgroundImage: {
         "hero-glow":

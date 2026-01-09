@@ -1,13 +1,34 @@
-import type { ScheduledTransfer } from "../../../shared/types/dashboard"
-import { formatCurrency, formatDate } from "../../../shared/utils/formatters"
+import { Card } from "../../../shared/ui/Card"
+import { ErrorState } from "../../../shared/ui/ErrorState"
+import { formatDate } from "../../../shared/utils/formatDate"
+import { formatMoney } from "../../../shared/utils/formatMoney"
+import { getErrorMessage } from "../../../shared/api/httpError"
+import { useScheduledTransfers } from "../hooks"
+import { ListSkeleton } from "./skeletons"
 
-type ScheduledTransfersProps = {
-  transfers: ScheduledTransfer[]
-}
+export function ScheduledTransfers() {
+  const { data, isLoading, isError, error, refetch } = useScheduledTransfers()
 
-export function ScheduledTransfers({ transfers }: ScheduledTransfersProps) {
+  if (isLoading) {
+    return <ListSkeleton />
+  }
+
+  if (isError) {
+    return (
+      <Card>
+        <ErrorState
+          message={getErrorMessage(error)}
+          onRetry={() => refetch()}
+          actionLabel="Try again"
+        />
+      </Card>
+    )
+  }
+
+  const transfers = data ?? []
+
   return (
-    <section className="rounded-3xl border border-ink-100 bg-white p-6 shadow-card">
+    <Card className="space-y-5">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-ink-900">
           Scheduled transfers
@@ -19,35 +40,49 @@ export function ScheduledTransfers({ transfers }: ScheduledTransfersProps) {
           Manage
         </button>
       </div>
-      <div className="mt-6 space-y-4">
-        {transfers.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-ink-100 p-6 text-center text-sm text-ink-400">
-            No upcoming transfers scheduled.
-          </div>
-        ) : (
-          transfers.map((transfer) => (
-            <div
+
+      <ul className="space-y-4">
+        {transfers.map((transfer) => {
+          const initials = transfer.name
+            .split(" ")
+            .map((word) => word[0])
+            .slice(0, 2)
+            .join("")
+          const date = formatDate(transfer.date)
+          const time = formatDate(transfer.date, "en-US", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+
+          return (
+            <li
               key={transfer.id}
-              className="flex items-center justify-between rounded-2xl border border-ink-100 px-4 py-3"
+              className="flex items-center justify-between rounded-2xl border border-ink-100 px-4 py-3 transition-colors hover:bg-ink-50"
             >
-              <div>
-                <p className="text-sm font-semibold text-ink-800">
-                  {transfer.name}
-                </p>
-                <p className="mt-1 text-xs text-ink-400">
-                  {formatDate(transfer.date)}
-                </p>
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-100 text-xs font-semibold text-ink-600">
+                  {initials}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-ink-900">
+                    {transfer.name}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-400">
+                    {date} · {time}
+                  </p>
+                </div>
               </div>
-              <div className="text-right">
-                <p className="text-sm font-semibold text-ink-800">
-                  {formatCurrency(transfer.amount)}
-                </p>
-                <p className="mt-1 text-xs text-ink-400">{transfer.status}</p>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    </section>
+              <p
+                className={`text-sm font-semibold ${
+                  transfer.amount < 0 ? "text-sunset-600" : "text-ink-900"
+                }`}
+              >
+                {formatMoney(transfer.amount)}
+              </p>
+            </li>
+          )
+        })}
+      </ul>
+    </Card>
   )
 }

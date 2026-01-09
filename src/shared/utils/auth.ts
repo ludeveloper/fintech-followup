@@ -1,15 +1,15 @@
-const TOKEN_KEY = "fintech_token"
+import { STORAGE_KEYS } from "../constants/storageKeys"
 
 export function getAuthToken() {
-  return localStorage.getItem(TOKEN_KEY)
+  return localStorage.getItem(STORAGE_KEYS.authToken)
 }
 
 export function setAuthToken(token: string) {
-  localStorage.setItem(TOKEN_KEY, token)
+  localStorage.setItem(STORAGE_KEYS.authToken, token)
 }
 
 export function clearAuthToken() {
-  localStorage.removeItem(TOKEN_KEY)
+  localStorage.removeItem(STORAGE_KEYS.authToken)
 }
 
 export function isAuthenticated() {

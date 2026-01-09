@@ -1,5 +1,6 @@
 import type { Transaction } from "../../../shared/types/dashboard"
-import { formatCurrency, formatDate } from "../../../shared/utils/formatters"
+import { formatDate } from "../../../shared/utils/formatDate"
+import { formatMoney } from "../../../shared/utils/formatMoney"
 
 type RecentTransactionsProps = {
   transactions: Transaction[]
@@ -42,7 +43,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                   className="border-t border-ink-100"
                 >
                   <td className="px-4 py-3 text-xs text-ink-500">
-                    {formatDate(transaction.date)}
+                  {formatDate(transaction.date)}
                   </td>
                   <td className="px-4 py-3 font-semibold text-ink-800">
                     {transaction.vendor}
@@ -56,7 +57,7 @@ export function RecentTransactions({ transactions }: RecentTransactionsProps) {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right text-sm font-semibold text-ink-800">
-                    {formatCurrency(transaction.amount)}
+                  {formatMoney(transaction.amount)}
                   </td>
                 </tr>
               ))}
