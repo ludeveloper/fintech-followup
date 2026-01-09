@@ -1,4 +1,3 @@
-export function DashboardPage() {
 import { DashboardLayout } from "../app/layout/DashboardLayout"
 import { RecentTransactionsTable } from "../features/dashboard/components/RecentTransactionsTable"
 import { ScheduledTransfers } from "../features/dashboard/components/ScheduledTransfers"
