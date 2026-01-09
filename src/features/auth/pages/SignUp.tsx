@@ -3,11 +3,13 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import toast from "react-hot-toast"
+import { useMutation } from "@tanstack/react-query"
 import { AuthLayout } from "../components/AuthLayout"
 import { InputField } from "../../../shared/ui/InputField"
 import { Button } from "../../../shared/ui/Button"
 import { signUpWithEmail } from "../api/authService"
 import { setAuthToken } from "../../../shared/lib/auth"
+import { getErrorMessage } from "../../../shared/api/errors"
 
 const signUpSchema = z
   .object({
@@ -40,23 +42,25 @@ export function SignUpPage() {
       confirmPassword: "",
     },
   })
+  const signUpMutation = useMutation({
+    mutationFn: signUpWithEmail,
+  })
 
   const onSubmit = async (values: SignUpValues) => {
     try {
-      const response = await signUpWithEmail(
-        values.name,
-        values.email,
-        values.password,
-      )
+      const response = await signUpMutation.mutateAsync({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+      })
       setAuthToken(response.token)
       toast.success("Account created.")
       navigate("/dashboard", { replace: true })
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Unable to sign up right now.",
-      )
+      toast.error(getErrorMessage(error))
     }
   }
+  const isWorking = isSubmitting || signUpMutation.isPending
 
   return (
     <AuthLayout
@@ -67,7 +71,7 @@ export function SignUpPage() {
       footerTo="/sign-in"
     >
       <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-        <fieldset className="space-y-4" disabled={isSubmitting}>
+        <fieldset className="space-y-4" disabled={isWorking}>
           <InputField
             id="name"
             label="Full name"
@@ -105,7 +109,7 @@ export function SignUpPage() {
             {...register("confirmPassword")}
           />
         </fieldset>
-        <Button className="w-full" type="submit" loading={isSubmitting}>
+        <Button className="w-full" type="submit" loading={isWorking}>
           Create account
         </Button>
       </form>

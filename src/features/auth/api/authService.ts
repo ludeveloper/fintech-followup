@@ -1,27 +1,15 @@
-type AuthResponse = {
-  token: string
+import { apiPost } from "../../../shared/api/client"
+import { endpoints } from "../../../shared/api/endpoints"
+import type {
+  AuthTokenResponse,
+  SignInPayload,
+  SignUpPayload,
+} from "../../../shared/types/auth"
+
+export function signInWithEmail(payload: SignInPayload) {
+  return apiPost<AuthTokenResponse>(endpoints.auth.signIn, payload)
 }
 
-function sleep(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-export async function signInWithEmail(email: string, password: string) {
-  await sleep(900)
-  if (!email || !password) {
-    throw new Error("Missing credentials")
-  }
-  return { token: btoa(email) } satisfies AuthResponse
-}
-
-export async function signUpWithEmail(
-  name: string,
-  email: string,
-  password: string,
-) {
-  await sleep(1000)
-  if (!name || !email || !password) {
-    throw new Error("Missing details")
-  }
-  return { token: btoa(`${name}:${email}`) } satisfies AuthResponse
+export function signUpWithEmail(payload: SignUpPayload) {
+  return apiPost<AuthTokenResponse>(endpoints.auth.signUp, payload)
 }

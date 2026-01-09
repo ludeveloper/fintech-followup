@@ -3,11 +3,13 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import toast from "react-hot-toast"
+import { useMutation } from "@tanstack/react-query"
 import { AuthLayout } from "../components/AuthLayout"
 import { InputField } from "../../../shared/ui/InputField"
 import { Button } from "../../../shared/ui/Button"
 import { signInWithEmail } from "../api/authService"
 import { setAuthToken } from "../../../shared/lib/auth"
+import { getErrorMessage } from "../../../shared/api/errors"
 
 const signInSchema = z.object({
   email: z.string().email("Enter a valid email address."),
@@ -29,19 +31,21 @@ export function SignInPage() {
       password: "",
     },
   })
+  const signInMutation = useMutation({
+    mutationFn: signInWithEmail,
+  })
 
   const onSubmit = async (values: SignInValues) => {
     try {
-      const response = await signInWithEmail(values.email, values.password)
+      const response = await signInMutation.mutateAsync(values)
       setAuthToken(response.token)
       toast.success("Welcome back.")
       navigate("/dashboard", { replace: true })
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Unable to sign in right now.",
-      )
+      toast.error(getErrorMessage(error))
     }
   }
+  const isWorking = isSubmitting || signInMutation.isPending
 
   return (
     <AuthLayout
@@ -52,7 +56,7 @@ export function SignInPage() {
       footerTo="/sign-up"
     >
       <form className="space-y-5" onSubmit={handleSubmit(onSubmit)}>
-        <fieldset className="space-y-4" disabled={isSubmitting}>
+        <fieldset className="space-y-4" disabled={isWorking}>
           <InputField
             id="email"
             label="Work email"
@@ -72,7 +76,7 @@ export function SignInPage() {
             {...register("password")}
           />
         </fieldset>
-        <Button className="w-full" type="submit" loading={isSubmitting}>
+        <Button className="w-full" type="submit" loading={isWorking}>
           Sign in
         </Button>
       </form>

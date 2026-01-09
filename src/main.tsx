@@ -6,7 +6,18 @@ import { Toaster } from "react-hot-toast"
 import "./index.css"
 import { App } from "./app/App"
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60_000,
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+    mutations: {
+      retry: 0,
+    },
+  },
+})
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
