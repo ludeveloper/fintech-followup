@@ -35,8 +35,13 @@ export type ScheduledTransfer = {
 export type Transaction = {
   id: string
   date: string
-  vendor: string
-  account: string
-  status: string
   amount: number
+  vendor?: string
+  account?: string
+  status?: string
+  name?: string
+  business?: string
+  image?: string
+  type?: string
+  currency?: string
 }

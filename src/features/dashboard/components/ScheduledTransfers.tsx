@@ -46,7 +46,8 @@ export function ScheduledTransfers() {
         </h3>
         <button
           type="button"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
+          className="inline-flex items-center gap-1 text-xs font-semibold hover:text-ink-700"
+          style={{ color: "rgba(40,160,115,1)" }}
         >
           View All
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -69,34 +70,34 @@ export function ScheduledTransfers() {
           })
 
           return (
-            <li
-              key={transfer.id}
-              className="flex items-center justify-between rounded-2xl px-3 py-2 transition-colors hover:bg-ink-50"
-            >
-              <div className="flex items-center gap-3">
-                <img
-                  src={avatar}
-                  alt={transfer.name}
-                  className="h-11 w-11 rounded-full object-cover"
-                />
-                <div>
-                  <p className="text-sm font-semibold text-ink-900">
-                    {transfer.name}
-                  </p>
-                  <p className="mt-1 text-xs text-ink-400">
-                    {date} at {time}
-                  </p>
-                </div>
-              </div>
-              <p
-                className={`text-sm font-semibold ${
-                  transfer.amount < 0 ? "text-sunset-600" : "text-ink-900"
-                }`}
-              >
-                {formatMoney(transfer.amount)}
-              </p>
-            </li>
-          )
+						<li
+							key={transfer.id}
+							className="flex items-center justify-between rounded-2xl px-3 py-2 transition-colors hover:bg-ink-50"
+						>
+							<div className="flex items-center gap-3">
+								<img
+									src={avatar}
+									alt={transfer.name}
+									className="h-11 w-11 rounded-full object-cover"
+								/>
+								<div>
+									<p className="text-sm font-semibold text-ink-900">
+										{transfer.name}
+									</p>
+									<p className="mt-1 text-xs text-ink-400">
+										{date} at {time}
+									</p>
+								</div>
+							</div>
+							<p
+								className={`text-sm font-semibold ${
+									transfer.amount < 0 ? 'text-ink-900' : 'text-ink-900'
+								}`}
+							>
+								{formatMoney(transfer.amount)}
+							</p>
+						</li>
+					);
         })}
       </ul>
     </Card>
