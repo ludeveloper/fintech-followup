@@ -39,13 +39,8 @@ export function Sidebar({
       {...props}
     >
       <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs uppercase tracking-[0.4em] text-ink-400">
-            Fintech Followup
-          </p>
-          <h2 className="mt-3 text-xl font-semibold text-ink-900">
-            Treasury Desk
-          </h2>
+        <div className="flex items-center gap-2">
+          <img src="/fintech.png" alt="Fintech" className="h-8 w-auto" />
         </div>
         {onClose ? (
           <button

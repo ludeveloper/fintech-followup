@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react"
 import { Card } from "../../../shared/ui/Card"
 import { ErrorState } from "../../../shared/ui/ErrorState"
 import { formatDate } from "../../../shared/utils/formatDate"
@@ -33,13 +34,14 @@ export function RecentTransactionsTable() {
     <Card className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-ink-900">
-          Recent transactions
+          Recent Transaction
         </h3>
         <button
           type="button"
-          className="text-xs font-semibold text-ink-500 hover:text-ink-700"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
         >
-          View all
+          View All
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
@@ -47,10 +49,10 @@ export function RecentTransactionsTable() {
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-ink-50 text-xs uppercase tracking-[0.2em] text-ink-400">
             <tr>
-              <th className="px-4 py-3">Vendor</th>
-              <th className="px-4 py-3">Date</th>
-              <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Name/Business</th>
+              <th className="px-4 py-3">Type</th>
               <th className="px-4 py-3 text-right">Amount</th>
+              <th className="px-4 py-3 text-right">Date</th>
             </tr>
           </thead>
           <tbody>
@@ -59,19 +61,42 @@ export function RecentTransactionsTable() {
                 key={transaction.id}
                 className="border-t border-ink-100 transition-colors hover:bg-ink-50"
               >
-                <td className="px-4 py-3 font-semibold text-ink-900">
-                  {transaction.vendor}
-                </td>
-                <td className="px-4 py-3 text-xs text-ink-500">
-                  {formatDate(transaction.date)}
-                </td>
+                {(() => {
+                  const vendor =
+                    transaction.vendor ??
+                    (transaction as { name?: string }).name ??
+                    "Unknown"
+                  const account =
+                    transaction.account ??
+                    (transaction as { business?: string }).business ??
+                    "—"
+
+                  return (
                 <td className="px-4 py-3">
-                  <span className="rounded-full bg-ink-100 px-3 py-1 text-xs font-semibold text-ink-600">
-                    {transaction.status}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-100 text-sm font-semibold text-ink-600">
+                      {vendor.slice(0, 1)}
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-ink-900">
+                        {vendor}
+                      </p>
+                      <p className="text-xs text-ink-400">
+                        {account}
+                      </p>
+                    </div>
+                  </div>
+                </td>
+                  )
+                })()}
+                <td className="px-4 py-3 text-xs font-semibold text-ink-500">
+                  {transaction.status}
                 </td>
                 <td className="px-4 py-3 text-right text-sm font-semibold text-ink-900">
                   {formatMoney(transaction.amount)}
+                </td>
+                <td className="px-4 py-3 text-right text-xs text-ink-500">
+                  {formatDate(transaction.date)}
                 </td>
               </tr>
             ))}

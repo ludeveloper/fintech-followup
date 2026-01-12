@@ -7,32 +7,20 @@ import { WorkingCapitalChart } from "../features/dashboard/components/WorkingCap
 
 export function DashboardPage() {
   return (
-    <DashboardLayout>
-      <div className="space-y-6">
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-ink-400">
-            Overview
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold text-ink-900">
-            Good afternoon, Alex
-          </h1>
-          <p className="mt-2 text-sm text-ink-500">
-            Here is a quick snapshot of today&apos;s cash position.
-          </p>
-        </div>
+		<DashboardLayout>
+			<div className="space-y-6">
+				<StatCards />
 
-        <StatCards />
+				<div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+					<WorkingCapitalChart />
+					<WalletWidget />
+				</div>
 
-        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-          <WorkingCapitalChart />
-          <WalletWidget />
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_1.8fr]">
-          <ScheduledTransfers />
-          <RecentTransactionsTable />
-        </div>
-      </div>
-    </DashboardLayout>
-  )
+				<div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+					<RecentTransactionsTable />
+					<ScheduledTransfers />
+				</div>
+			</div>
+		</DashboardLayout>
+	);
 }

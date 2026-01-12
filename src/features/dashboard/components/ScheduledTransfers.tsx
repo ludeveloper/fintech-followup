@@ -4,6 +4,7 @@ import { formatDate } from "../../../shared/utils/formatDate"
 import { formatMoney } from "../../../shared/utils/formatMoney"
 import { getErrorMessage } from "../../../shared/api/httpError"
 import { useScheduledTransfers } from "../hooks"
+import { ChevronRight } from "lucide-react"
 import { ListSkeleton } from "./skeletons"
 
 export function ScheduledTransfers() {
@@ -29,28 +30,39 @@ export function ScheduledTransfers() {
     ? data
     : (data as { transfers?: typeof data })?.transfers ?? []
 
+  const avatarPool = [
+    "/avatar-3.png",
+    "/avatar-4.png",
+    "/avatar-5.png",
+    "/avatar-6.png",
+    "/avatar-7.png",
+  ]
+
   return (
     <Card className="space-y-5">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-ink-900">
-          Scheduled transfers
+          Scheduled Transfers
         </h3>
         <button
           type="button"
-          className="text-xs font-semibold text-ink-500 hover:text-ink-700"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
         >
-          Manage
+          View All
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
       <ul className="space-y-4">
-        {transfers.map((transfer) => {
-          const initials = transfer.name
-            .split(" ")
-            .map((word) => word[0])
-            .slice(0, 2)
-            .join("")
-          const date = formatDate(transfer.date)
+        {transfers.map((transfer, index) => {
+          const avatar =
+            (transfer as { avatarUrl?: string }).avatarUrl ??
+            avatarPool[index % avatarPool.length]
+          const date = formatDate(transfer.date, "en-US", {
+            month: "short",
+            day: "2-digit",
+            year: "numeric",
+          })
           const time = formatDate(transfer.date, "en-US", {
             hour: "2-digit",
             minute: "2-digit",
@@ -59,18 +71,20 @@ export function ScheduledTransfers() {
           return (
             <li
               key={transfer.id}
-              className="flex items-center justify-between rounded-2xl border border-ink-100 px-4 py-3 transition-colors hover:bg-ink-50"
+              className="flex items-center justify-between rounded-2xl px-3 py-2 transition-colors hover:bg-ink-50"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ink-100 text-xs font-semibold text-ink-600">
-                  {initials}
-                </div>
+                <img
+                  src={avatar}
+                  alt={transfer.name}
+                  className="h-11 w-11 rounded-full object-cover"
+                />
                 <div>
                   <p className="text-sm font-semibold text-ink-900">
                     {transfer.name}
                   </p>
                   <p className="mt-1 text-xs text-ink-400">
-                    {date} · {time}
+                    {date} at {time}
                   </p>
                 </div>
               </div>
