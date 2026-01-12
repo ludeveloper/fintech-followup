@@ -25,9 +25,7 @@ export function ScheduledTransfers() {
     )
   }
 
-  const transfers = Array.isArray(data)
-    ? data
-    : (data as { transfers?: typeof data })?.transfers ?? []
+  const transfers = data ?? []
 
   const avatarPool = [
     "/avatar-3.png",
@@ -69,34 +67,34 @@ export function ScheduledTransfers() {
           })
 
           return (
-						<li
-							key={transfer.id}
-							className="flex items-center justify-between rounded-2xl px-3 py-2 transition-colors hover:bg-ink-50"
-						>
-							<div className="flex items-center gap-3">
-								<img
-									src={avatar}
-									alt={transfer.name}
-									className="h-11 w-11 rounded-full object-cover"
-								/>
-								<div>
-									<p className="text-sm font-semibold text-ink-900">
-										{transfer.name}
-									</p>
-									<p className="mt-1 text-xs text-ink-400">
-										{date} at {time}
-									</p>
-								</div>
-							</div>
-							<p
-								className={`text-sm font-semibold ${
-									transfer.amount < 0 ? 'text-ink-900' : 'text-ink-900'
-								}`}
-							>
-								{formatMoney(transfer.amount)}
-							</p>
-						</li>
-					);
+            <li
+              key={transfer.id}
+              className="flex items-center justify-between rounded-2xl px-3 py-2 transition-colors hover:bg-ink-50"
+            >
+              <div className="flex items-center gap-3">
+                <img
+                  src={avatar}
+                  alt={transfer.name}
+                  className="h-11 w-11 rounded-full object-cover"
+                />
+                <div>
+                  <p className="text-sm font-semibold text-ink-900">
+                    {transfer.name}
+                  </p>
+                  <p className="mt-1 text-xs text-ink-400">
+                    {date} at {time}
+                  </p>
+                </div>
+              </div>
+              <p
+                className={`text-sm font-semibold ${
+                  transfer.amount < 0 ? "text-ink-900" : "text-ink-900"
+                }`}
+              >
+                {formatMoney(transfer.amount)}
+              </p>
+            </li>
+          )
         })}
       </ul>
     </section>

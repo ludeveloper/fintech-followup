@@ -5,7 +5,6 @@ import type {
   ScheduledTransfer,
   Transaction,
   Wallet,
-  WorkingCapitalPoint,
 } from "../../shared/types/dashboard"
 
 export function getOverview() {
@@ -30,22 +29,31 @@ type WorkingCapitalResponse = {
   }
 }
 
+type WorkingCapitalLegacyPoint = {
+  label?: string
+  date?: string
+  income?: number
+  expenses?: number
+  expense?: number
+  net?: number
+}
+
 export async function getWorkingCapital(range = "7d") {
-  const response = await apiGet<WorkingCapitalResponse | WorkingCapitalPoint[]>(
-    endpoints.dashboard.workingCapital(range),
-  )
+  const response = await apiGet<
+    WorkingCapitalResponse | WorkingCapitalLegacyPoint[]
+  >(endpoints.dashboard.workingCapital(range))
   if (Array.isArray(response)) {
     const series = response.map((item) => {
       const label =
-        "label" in item
+        typeof item.label === "string"
           ? item.label
-          : "date" in item
+          : item.date
             ? String(item.date)
             : ""
       return {
         label,
-        income: item.income,
-        expenses: "expenses" in item ? item.expenses : item.expense,
+        income: Number(item.income ?? 0),
+        expenses: Number(item.expenses ?? item.expense ?? 0),
         net: item.net,
       }
     })

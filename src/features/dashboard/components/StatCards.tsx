@@ -28,9 +28,7 @@ export function StatCards() {
     )
   }
 
-  const stats = Array.isArray(data)
-    ? data
-    : (data as { stats?: typeof data })?.stats ?? []
+  const stats = data ?? []
 
   return (
     <section className="grid gap-4 lg:grid-cols-3">

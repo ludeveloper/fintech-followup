@@ -25,9 +25,7 @@ export function RecentTransactionsTable() {
     )
   }
 
-  const transactions = Array.isArray(data)
-    ? data
-    : (data as { transactions?: typeof data })?.transactions ?? []
+  const transactions = data ?? []
 
   return (
     <section className="space-y-4 p-6">
