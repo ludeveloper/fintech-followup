@@ -38,7 +38,7 @@ export function SignInPage() {
   const onSubmit = async (values: SignInValues) => {
     try {
       const response = await signInMutation.mutateAsync(values)
-      setAuthToken(response.token)
+      setAuthToken(response.accessToken)
       toast.success("Welcome back.")
       navigate("/dashboard", { replace: true })
     } catch (error) {

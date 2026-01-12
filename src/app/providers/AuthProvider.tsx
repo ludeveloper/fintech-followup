@@ -44,14 +44,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [state, dispatch] = useReducer(authReducer, undefined, initAuthState)
 
   useEffect(() => {
-    if (state.token) {
-      localStorage.setItem(STORAGE_KEYS.authToken, state.token)
-    } else {
-      localStorage.removeItem(STORAGE_KEYS.authToken)
-    }
-  }, [state.token])
-
-  useEffect(() => {
     setUnauthorizedHandler(() => dispatch({ type: "LOGOUT" }))
     return () => setUnauthorizedHandler(null)
   }, [])
@@ -59,8 +51,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const value = useMemo<AuthContextValue>(
     () => ({
       token: state.token,
-      login: (token: string) => dispatch({ type: "LOGIN", payload: token }),
-      logout: () => dispatch({ type: "LOGOUT" }),
+      login: (token: string) => {
+        localStorage.setItem(STORAGE_KEYS.authToken, token)
+        dispatch({ type: "LOGIN", payload: token })
+      },
+      logout: () => {
+        localStorage.removeItem(STORAGE_KEYS.authToken)
+        dispatch({ type: "LOGOUT" })
+      },
     }),
     [state.token],
   )

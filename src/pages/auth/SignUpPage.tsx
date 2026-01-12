@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import toast from "react-hot-toast"
@@ -13,7 +14,7 @@ import { getErrorMessage } from "../../shared/api/httpError"
 
 export function SignUpPage() {
   const navigate = useNavigate()
-  const { login } = useAuth()
+  const { login, token } = useAuth()
   const registerMutation = useRegister()
   const {
     register,
@@ -27,20 +28,24 @@ export function SignUpPage() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       const response = await registerMutation.mutateAsync(values)
-      if (response.token) {
-        login(response.token)
-        toast.success("Account created.")
-        navigate("/dashboard", { replace: true })
-      } else {
-        toast.success("Account created. Please sign in.")
-        navigate("/auth/sign-in", { replace: true })
+      if (!response.accessToken) {
+        throw new Error("Missing access token.")
       }
+      login(response.accessToken)
+      toast.success("Account created.")
+      navigate("/dashboard", { replace: true })
     } catch (error) {
       toast.error(getErrorMessage(error))
     }
   })
 
   const isLoading = isSubmitting || registerMutation.isPending
+
+  useEffect(() => {
+    if (token) {
+      navigate("/dashboard", { replace: true })
+    }
+  }, [token, navigate])
 
   return (
     <AuthLayout>

@@ -1,8 +1,21 @@
 import { apiPost } from "../../shared/api/apiClient"
 import { endpoints } from "../../shared/api/endpoints"
 
+export type AuthUser = {
+  id: string
+  fullName: string
+  email: string
+  role: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+  lastLoginAt?: string
+  lastLoginIP?: string
+}
+
 export type AuthResponse = {
-  token?: string
+  accessToken: string
+  user: AuthUser
 }
 
 export type LoginPayload = {
@@ -17,9 +30,9 @@ export type RegisterPayload = {
 }
 
 export function login(payload: LoginPayload) {
-  return apiPost<AuthResponse>(endpoints.auth.signIn(), payload)
+  return apiPost<AuthResponse>(endpoints.auth.login(), payload)
 }
 
 export function register(payload: RegisterPayload) {
-  return apiPost<AuthResponse>(endpoints.auth.signUp(), payload)
+  return apiPost<AuthResponse>(endpoints.auth.register(), payload)
 }

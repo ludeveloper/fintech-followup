@@ -1,5 +1,5 @@
 export type AuthTokenResponse = {
-  token: string
+  accessToken: string
 }
 
 export type SignInPayload = {

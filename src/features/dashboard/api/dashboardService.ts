@@ -9,7 +9,7 @@ import type {
 } from "../../../shared/types/dashboard"
 
 export function fetchOverviewStats() {
-  return apiGet<OverviewStat[]>(endpoints.dashboard.overview())
+  return apiGet<OverviewStat[]>(endpoints.dashboard.summary())
 }
 
 export function fetchWorkingCapital() {
@@ -21,9 +21,9 @@ export function fetchWallets() {
 }
 
 export function fetchScheduledTransfers() {
-  return apiGet<ScheduledTransfer[]>(endpoints.dashboard.transfers())
+  return apiGet<ScheduledTransfer[]>(endpoints.dashboard.scheduledTransfers())
 }
 
 export function fetchRecentTransactions() {
-  return apiGet<Transaction[]>(endpoints.dashboard.transactions())
+  return apiGet<Transaction[]>(endpoints.dashboard.recentTransactions())
 }

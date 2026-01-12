@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from "react"
-import { useState } from "react"
+import { forwardRef, useState } from "react"
 import { Eye, EyeOff } from "lucide-react"
 import { Input } from "../../../shared/ui/Input"
 
@@ -8,16 +8,15 @@ type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & 
   error?: string
 }
 
-export function PasswordInput({
-  label,
-  error,
-  className,
-  ...props
-}: PasswordInputProps) {
+export const PasswordInput = forwardRef<
+  HTMLInputElement,
+  PasswordInputProps
+>(({ label, error, className, ...props }, ref) => {
   const [isVisible, setIsVisible] = useState(false)
 
   return (
     <Input
+      ref={ref}
       {...props}
       label={label}
       error={error}
@@ -39,4 +38,6 @@ export function PasswordInput({
       }
     />
   )
-}
+})
+
+PasswordInput.displayName = "PasswordInput"

@@ -53,7 +53,7 @@ export function SignUpPage() {
         email: values.email,
         password: values.password,
       })
-      setAuthToken(response.token)
+      setAuthToken(response.accessToken)
       toast.success("Account created.")
       navigate("/dashboard", { replace: true })
     } catch (error) {

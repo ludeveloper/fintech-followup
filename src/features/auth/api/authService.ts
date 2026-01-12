@@ -7,9 +7,9 @@ import type {
 } from "../../../shared/types/auth"
 
 export function signInWithEmail(payload: SignInPayload) {
-  return apiPost<AuthTokenResponse>(endpoints.auth.signIn(), payload)
+  return apiPost<AuthTokenResponse>(endpoints.auth.login(), payload)
 }
 
 export function signUpWithEmail(payload: SignUpPayload) {
-  return apiPost<AuthTokenResponse>(endpoints.auth.signUp(), payload)
+  return apiPost<AuthTokenResponse>(endpoints.auth.register(), payload)
 }

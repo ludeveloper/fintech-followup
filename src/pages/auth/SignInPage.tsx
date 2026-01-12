@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import toast from "react-hot-toast"
@@ -13,7 +14,7 @@ import { getErrorMessage } from "../../shared/api/httpError"
 
 export function SignInPage() {
   const navigate = useNavigate()
-  const { login } = useAuth()
+  const { login, token } = useAuth()
   const loginMutation = useLogin()
   const {
     register,
@@ -27,20 +28,24 @@ export function SignInPage() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       const response = await loginMutation.mutateAsync(values)
-      if (response.token) {
-        login(response.token)
-        toast.success("Welcome back.")
-        navigate("/dashboard", { replace: true })
-      } else {
-        toast.success("Signed in. Complete setup to continue.")
-        navigate("/dashboard", { replace: true })
+      if (!response.accessToken) {
+        throw new Error("Missing access token.")
       }
+      login(response.accessToken)
+      toast.success("Welcome back.")
+      navigate("/dashboard", { replace: true })
     } catch (error) {
       toast.error(getErrorMessage(error))
     }
   })
 
   const isLoading = isSubmitting || loginMutation.isPending
+
+  useEffect(() => {
+    if (token) {
+      navigate("/dashboard", { replace: true })
+    }
+  }, [token, navigate])
 
   return (
     <AuthLayout>
