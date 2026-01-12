@@ -5,25 +5,31 @@ import { setUnauthorizedHandler } from "../../shared/api/apiClient"
 
 type AuthState = {
   token: string | null
+  user: StoredUser | null
 }
 
 type AuthAction =
-  | { type: "LOGIN"; payload: string }
+  | { type: "LOGIN"; payload: { token: string; user: StoredUser | null } }
   | { type: "LOGOUT" }
 
 type AuthContextValue = AuthState & {
-  login: (token: string) => void
+  login: (token: string, user?: StoredUser | null) => void
   logout: () => void
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
+type StoredUser = {
+  fullName: string
+  avatarUrl?: string | null
+}
+
 function authReducer(state: AuthState, action: AuthAction): AuthState {
   switch (action.type) {
     case "LOGIN":
-      return { token: action.payload }
+      return { token: action.payload.token, user: action.payload.user }
     case "LOGOUT":
-      return { token: null }
+      return { token: null, user: null }
     default:
       return state
   }
@@ -31,9 +37,19 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 
 function initAuthState(): AuthState {
   if (typeof window === "undefined") {
-    return { token: null }
+    return { token: null, user: null }
   }
-  return { token: localStorage.getItem(STORAGE_KEYS.authToken) }
+  const token = localStorage.getItem(STORAGE_KEYS.authToken)
+  const userRaw = localStorage.getItem(STORAGE_KEYS.authUser)
+  let user: StoredUser | null = null
+  if (userRaw) {
+    try {
+      user = JSON.parse(userRaw) as StoredUser
+    } catch {
+      user = null
+    }
+  }
+  return { token, user }
 }
 
 type AuthProviderProps = {
@@ -51,16 +67,21 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const value = useMemo<AuthContextValue>(
     () => ({
       token: state.token,
-      login: (token: string) => {
+      user: state.user,
+      login: (token: string, user?: StoredUser | null) => {
         localStorage.setItem(STORAGE_KEYS.authToken, token)
-        dispatch({ type: "LOGIN", payload: token })
+        if (user) {
+          localStorage.setItem(STORAGE_KEYS.authUser, JSON.stringify(user))
+        }
+        dispatch({ type: "LOGIN", payload: { token, user: user ?? null } })
       },
       logout: () => {
         localStorage.removeItem(STORAGE_KEYS.authToken)
+        localStorage.removeItem(STORAGE_KEYS.authUser)
         dispatch({ type: "LOGOUT" })
       },
     }),
-    [state.token],
+    [state.token, state.user],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -1,12 +1,17 @@
 import type { HTMLAttributes } from "react"
 import { Bell, ChevronDown, Menu, Search } from "lucide-react"
 import { cn } from "../../../shared/utils/cn"
+import { useAuth } from "../../../app/providers/AuthProvider"
 
 type TopBarProps = HTMLAttributes<HTMLDivElement> & {
   onMenuClick?: () => void
 }
 
 export function TopBar({ onMenuClick, className, ...props }: TopBarProps) {
+  const { user } = useAuth()
+  const userName = user?.fullName ?? "User"
+  const avatarSrc = user?.avatarUrl ?? "/avatar-default.png"
+
   return (
     <header
       className={cn(
@@ -48,11 +53,11 @@ export function TopBar({ onMenuClick, className, ...props }: TopBarProps) {
           aria-haspopup="menu"
         >
           <img
-            src="/avatar-3.png"
-            alt="Mahfuzul Nabil"
+            src={avatarSrc}
+            alt={userName}
             className="h-7 w-7 rounded-full object-cover"
           />
-          <span className="hidden sm:inline">Mahfuzul Nabil</span>
+          <span className="hidden sm:inline">{userName}</span>
           <ChevronDown className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>

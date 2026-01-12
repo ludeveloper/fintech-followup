@@ -1,6 +1,4 @@
 import type { Wallet } from "../../../shared/types/dashboard"
-import { formatMoney } from "../../../shared/utils/formatMoney"
-
 const accents = [
   "from-jade-500/30 via-jade-500/10 to-transparent",
   "from-sunset-500/30 via-sunset-500/10 to-transparent",
@@ -43,11 +41,11 @@ export function WalletCards({ wallets }: WalletCardsProps) {
                 <p className="text-xs uppercase tracking-[0.3em] text-ink-400">
                   {wallet.name}
                 </p>
-                <p className="mt-4 text-xl font-semibold text-ink-900">
-                {formatMoney(wallet.balance)}
+                <p className="mt-4 text-sm font-semibold text-ink-900">
+                  {wallet.bank}
                 </p>
                 <p className="mt-2 text-xs text-ink-400">
-                  **** {wallet.lastFour}
+                  {wallet.cardNumber}
                 </p>
               </div>
             </div>

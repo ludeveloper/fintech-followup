@@ -31,7 +31,9 @@ export function SignInPage() {
       if (!response.accessToken) {
         throw new Error("Missing access token.")
       }
-      login(response.accessToken)
+      login(response.accessToken, {
+        fullName: response.user.fullName,
+      })
       toast.success("Welcome back.")
       navigate("/dashboard", { replace: true })
     } catch (error) {

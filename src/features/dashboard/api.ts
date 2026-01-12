@@ -18,8 +18,18 @@ export function getWorkingCapital(range = "7d") {
   )
 }
 
-export function getWallets() {
-  return apiGet<Wallet[]>(endpoints.dashboard.wallets())
+type WalletResponse = {
+  cards?: Wallet[]
+}
+
+export async function getWallets() {
+  const data = await apiGet<Wallet[] | WalletResponse>(
+    endpoints.dashboard.wallets(),
+  )
+  if (Array.isArray(data)) {
+    return data
+  }
+  return data.cards ?? []
 }
 
 export function getScheduledTransfers() {

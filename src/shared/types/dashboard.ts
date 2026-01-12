@@ -14,8 +14,14 @@ export type WorkingCapitalPoint = {
 export type Wallet = {
   id: string
   name: string
-  balance: number
-  lastFour: string
+  type: string
+  cardNumber: string
+  bank: string
+  network: string
+  expiryMonth: number
+  expiryYear: number
+  color: string
+  isDefault: boolean
 }
 
 export type ScheduledTransfer = {
