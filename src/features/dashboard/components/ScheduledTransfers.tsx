@@ -25,7 +25,9 @@ export function ScheduledTransfers() {
     )
   }
 
-  const transfers = data ?? []
+  const transfers = Array.isArray(data)
+    ? data
+    : (data as { transfers?: typeof data })?.transfers ?? []
 
   return (
     <Card className="space-y-5">

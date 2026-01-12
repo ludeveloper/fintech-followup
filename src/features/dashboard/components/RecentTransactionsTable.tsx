@@ -25,7 +25,9 @@ export function RecentTransactionsTable() {
     )
   }
 
-  const transactions = data ?? []
+  const transactions = Array.isArray(data)
+    ? data
+    : (data as { transactions?: typeof data })?.transactions ?? []
 
   return (
     <Card className="space-y-4">

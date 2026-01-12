@@ -36,7 +36,9 @@ export function WorkingCapitalChart() {
     )
   }
 
-  const series = data ?? []
+  const series = Array.isArray(data)
+    ? data
+    : (data as { items?: typeof data })?.items ?? []
 
   return (
     <Card className="space-y-6">
