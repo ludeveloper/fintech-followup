@@ -20,7 +20,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen bg-surface">
+    <div className="min-h-screen bg-white">
       <div className="flex min-h-screen">
         <aside className="hidden w-72 lg:flex">
           <Sidebar onLogout={handleLogout} />

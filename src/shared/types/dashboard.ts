@@ -6,9 +6,10 @@ export type OverviewStat = {
 }
 
 export type WorkingCapitalPoint = {
-  date: string
+  label: string
   income: number
   expenses: number
+  net?: number
 }
 
 export type Wallet = {

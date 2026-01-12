@@ -12,10 +12,55 @@ export function getOverview() {
   return apiGet<OverviewStat[]>(endpoints.dashboard.summary())
 }
 
-export function getWorkingCapital(range = "7d") {
-  return apiGet<WorkingCapitalPoint[]>(
+type WorkingCapitalApiPoint = {
+  month: string
+  income: number
+  expense: number
+  net?: number
+}
+
+type WorkingCapitalResponse = {
+  period?: string
+  currency?: string
+  data?: WorkingCapitalApiPoint[]
+  summary?: {
+    totalIncome?: number
+    totalExpense?: number
+    netBalance?: number
+  }
+}
+
+export async function getWorkingCapital(range = "7d") {
+  const response = await apiGet<WorkingCapitalResponse | WorkingCapitalPoint[]>(
     endpoints.dashboard.workingCapital(range),
   )
+  if (Array.isArray(response)) {
+    const series = response.map((item) => {
+      const label =
+        "label" in item
+          ? item.label
+          : "date" in item
+            ? String(item.date)
+            : ""
+      return {
+        label,
+        income: item.income,
+        expenses: "expenses" in item ? item.expenses : item.expense,
+        net: item.net,
+      }
+    })
+    return { currency: "USD", series }
+  }
+  const series = (response.data ?? []).map((item) => ({
+    label: item.month,
+    income: item.income,
+    expenses: item.expense,
+    net: item.net,
+  }))
+  return {
+    currency: response.currency ?? "USD",
+    series,
+  }
 }
 
 type WalletResponse = {

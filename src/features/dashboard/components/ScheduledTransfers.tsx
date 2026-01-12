@@ -1,4 +1,3 @@
-import { Card } from "../../../shared/ui/Card"
 import { ErrorState } from "../../../shared/ui/ErrorState"
 import { formatDate } from "../../../shared/utils/formatDate"
 import { formatMoney } from "../../../shared/utils/formatMoney"
@@ -16,13 +15,13 @@ export function ScheduledTransfers() {
 
   if (isError) {
     return (
-      <Card>
+      <div className="p-6">
         <ErrorState
           message={getErrorMessage(error)}
           onRetry={() => refetch()}
           actionLabel="Try again"
         />
-      </Card>
+      </div>
     )
   }
 
@@ -39,7 +38,7 @@ export function ScheduledTransfers() {
   ]
 
   return (
-    <Card className="space-y-5">
+    <section className="space-y-5 p-6">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-ink-900">
           Scheduled Transfers
@@ -100,6 +99,6 @@ export function ScheduledTransfers() {
 					);
         })}
       </ul>
-    </Card>
+    </section>
   )
 }

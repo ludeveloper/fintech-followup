@@ -1,6 +1,5 @@
 import { MoreHorizontal } from 'lucide-react';
 import { ErrorState } from '../../../shared/ui/ErrorState';
-import { Card } from '../../../shared/ui/Card';
 import { getErrorMessage } from '../../../shared/api/httpError';
 import { useWallets } from '../hooks';
 import { WalletSkeleton } from './skeletons';
@@ -14,13 +13,13 @@ export function WalletWidget() {
 
 	if (isError) {
 		return (
-			<Card>
+			<div className="p-6">
 				<ErrorState
 					message={getErrorMessage(error)}
 					onRetry={() => refetch()}
 					actionLabel="Try again"
 				/>
-			</Card>
+			</div>
 		);
 	}
 
@@ -62,7 +61,7 @@ export function WalletWidget() {
 	const secondaryNetworkLogo = getNetworkLogo(secondary?.network);
 
 	return (
-		<Card className="space-y-5 overflow-hidden">
+		<section className="space-y-5 overflow-hidden p-6">
 			<div className="flex items-center justify-between">
 				<h3 className="text-lg font-semibold text-ink-900">Wallet</h3>
 				<button
@@ -173,6 +172,6 @@ export function WalletWidget() {
 					</div>
 				</div>
 			</div>
-		</Card>
+		</section>
 	);
 }

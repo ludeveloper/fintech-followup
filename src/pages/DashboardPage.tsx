@@ -1,4 +1,5 @@
 import { DashboardLayout } from "../app/layout/DashboardLayout"
+import { BalanceSummary } from "../features/dashboard/components/BalanceSummary"
 import { RecentTransactionsTable } from "../features/dashboard/components/RecentTransactionsTable"
 import { ScheduledTransfers } from "../features/dashboard/components/ScheduledTransfers"
 import { StatCards } from "../features/dashboard/components/StatCards"
@@ -12,7 +13,10 @@ export function DashboardPage() {
 				<StatCards />
 
 				<div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-					<WorkingCapitalChart />
+					<div className="space-y-6">
+						<BalanceSummary />
+						<WorkingCapitalChart />
+					</div>
 					<WalletWidget />
 				</div>
 

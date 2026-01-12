@@ -1,5 +1,4 @@
 import { ChevronRight } from "lucide-react"
-import { Card } from "../../../shared/ui/Card"
 import { ErrorState } from "../../../shared/ui/ErrorState"
 import { formatDate } from "../../../shared/utils/formatDate"
 import { formatMoney } from "../../../shared/utils/formatMoney"
@@ -16,13 +15,13 @@ export function RecentTransactionsTable() {
 
   if (isError) {
     return (
-      <Card>
+      <div className="p-6">
         <ErrorState
           message={getErrorMessage(error)}
           onRetry={() => refetch()}
           actionLabel="Try again"
         />
-      </Card>
+      </div>
     )
   }
 
@@ -31,7 +30,7 @@ export function RecentTransactionsTable() {
     : (data as { transactions?: typeof data })?.transactions ?? []
 
   return (
-    <Card className="space-y-4">
+    <section className="space-y-4 p-6">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold text-ink-900">
           Recent Transaction
@@ -109,6 +108,6 @@ export function RecentTransactionsTable() {
           </tbody>
         </table>
       </div>
-    </Card>
+    </section>
   )
 }
