@@ -2,6 +2,7 @@ import { ErrorState } from "../../../shared/ui/ErrorState"
 import { formatDate } from "../../../shared/utils/formatDate"
 import { formatMoney } from "../../../shared/utils/formatMoney"
 import { getErrorMessage } from "../../../shared/api/httpError"
+import type { ScheduledTransfer } from "../../../shared/types/dashboard"
 import { useScheduledTransfers } from "../hooks"
 import { ChevronRight } from "lucide-react"
 import { ListSkeleton } from "./skeletons"
@@ -25,7 +26,11 @@ export function ScheduledTransfers() {
     )
   }
 
-  const transfers = data ?? []
+  const transfers = Array.isArray(data)
+    ? data
+    : data && typeof data === "object" && "transfers" in data
+      ? (data as { transfers?: ScheduledTransfer[] }).transfers ?? []
+      : []
 
   const avatarPool = [
     "/avatar-3.png",

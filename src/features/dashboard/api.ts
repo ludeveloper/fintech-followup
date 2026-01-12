@@ -1,14 +1,15 @@
 import { apiGet } from "../../shared/api/apiClient"
 import { endpoints } from "../../shared/api/endpoints"
 import type {
-  OverviewStat,
+  FinancialSummary,
   ScheduledTransfer,
   Transaction,
   Wallet,
+  WorkingCapitalPoint,
 } from "../../shared/types/dashboard"
 
 export function getOverview() {
-  return apiGet<OverviewStat[]>(endpoints.dashboard.summary())
+  return apiGet<FinancialSummary>(endpoints.dashboard.summary())
 }
 
 type WorkingCapitalApiPoint = {
@@ -36,6 +37,11 @@ type WorkingCapitalLegacyPoint = {
   expenses?: number
   expense?: number
   net?: number
+}
+
+type WorkingCapitalSummary = {
+  currency: string
+  series: WorkingCapitalPoint[]
 }
 
 export async function getWorkingCapital(range = "7d") {
@@ -68,7 +74,7 @@ export async function getWorkingCapital(range = "7d") {
   return {
     currency: response.currency ?? "USD",
     series,
-  }
+  } satisfies WorkingCapitalSummary
 }
 
 type WalletResponse = {

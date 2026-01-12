@@ -5,6 +5,34 @@ export type OverviewStat = {
   change: number
 }
 
+export type FinancialSummary = {
+  totalBalance?: {
+    amount?: number
+    currency?: string
+    change?: {
+      percentage?: number
+      trend?: string
+    }
+  }
+  totalExpense?: {
+    amount?: number
+    currency?: string
+    change?: {
+      percentage?: number
+      trend?: string
+    }
+  }
+  totalSavings?: {
+    amount?: number
+    currency?: string
+    change?: {
+      percentage?: number
+      trend?: string
+    }
+  }
+  lastUpdated?: string
+}
+
 export type WorkingCapitalPoint = {
   label: string
   income: number

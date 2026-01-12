@@ -3,6 +3,7 @@ import { ErrorState } from "../../../shared/ui/ErrorState"
 import { formatDate } from "../../../shared/utils/formatDate"
 import { formatMoney } from "../../../shared/utils/formatMoney"
 import { getErrorMessage } from "../../../shared/api/httpError"
+import type { Transaction } from "../../../shared/types/dashboard"
 import { useRecentTransactions } from "../hooks"
 import { TableSkeleton } from "./skeletons"
 
@@ -25,7 +26,11 @@ export function RecentTransactionsTable() {
     )
   }
 
-  const transactions = data ?? []
+  const transactions = Array.isArray(data)
+    ? data
+    : data && typeof data === "object" && "transactions" in data
+      ? (data as { transactions?: Transaction[] }).transactions ?? []
+      : []
 
   return (
     <section className="space-y-4 p-6">

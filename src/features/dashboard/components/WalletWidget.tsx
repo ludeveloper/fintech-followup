@@ -13,7 +13,7 @@ export function WalletWidget() {
 
 	if (isError) {
 		return (
-			<div className="p-6">
+			<div className="p-6 pt-0">
 				<ErrorState
 					message={getErrorMessage(error)}
 					onRetry={() => refetch()}
@@ -61,7 +61,7 @@ export function WalletWidget() {
 	const secondaryNetworkLogo = getNetworkLogo(secondary?.network);
 
 	return (
-		<section className="space-y-5 overflow-hidden p-6">
+		<section className="space-y-5 overflow-hidden p-6 pt-0">
 			<div className="flex items-center justify-between">
 				<h3 className="text-lg font-semibold text-ink-900">Wallet</h3>
 				<button
@@ -114,7 +114,7 @@ export function WalletWidget() {
 					</div>
 				</div>
 
-				<div className="absolute left-6 top-32 h-43 w-[calc(95%-1.5rem)] overflow-hidden rounded-card">
+				<div className="absolute left-6 top-32 h-44 w-[calc(95%-1.5rem)] overflow-hidden rounded-card">
 					<img
 						src="/secondary_only.png"
 						alt="Secondary card"
@@ -122,13 +122,13 @@ export function WalletWidget() {
 					/>
 
 					<div className="absolute inset-0 pointer-events-none backdrop-blur-[16px] backdrop-saturate-150 backdrop-brightness-110 bg-white/10 ring-1 ring-white/20 rounded-card" />
-						<div
-							className="absolute inset-0 pointer-events-none opacity-60 rounded-card"
-							style={{
-								background:
-									'linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(243,243,241,1))',
-							}}
-						/>
+					<div
+						className="absolute inset-0 pointer-events-none opacity-60 rounded-card"
+						style={{
+							background:
+								'linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(243,243,241,1))',
+						}}
+					/>
 
 					<div className="absolute inset-0 p-5 text-ink-900 z-10">
 						<div className="flex items-center flex-start text-xs text-ink-100">
