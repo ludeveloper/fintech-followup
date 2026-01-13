@@ -8,14 +8,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules")) {
-            if (id.includes("recharts")) {
-              return "recharts"
-            }
-            if (id.includes("react")) {
-              return "react"
-            }
-            return "vendor"
+          if (id.includes("node_modules/recharts")) {
+            return "recharts"
           }
           return undefined
         },

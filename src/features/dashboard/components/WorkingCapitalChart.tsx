@@ -38,8 +38,6 @@ export function WorkingCapitalChart() {
 
   const series: WorkingCapitalPoint[] = data?.series ?? []
   const currency = data?.currency ?? "USD"
-  const getBandSize = (width = 0) =>
-    series.length > 0 ? width / series.length : 0
 
   const formatXAxis = (value: unknown) => {
     if (typeof value === "string") {
@@ -110,19 +108,7 @@ export function WorkingCapitalChart() {
               />
               <Tooltip
                 shared
-                cursor={(props) => {
-                  const bandSize = getBandSize(props.width)
-                  const x = (props.points?.[0]?.x ?? 0) - bandSize / 2
-                  return (
-                    <rect
-                      x={x}
-                      y={props.y ?? 0}
-                      width={bandSize}
-                      height={props.height ?? 0}
-                      fill="rgba(148, 163, 184, 0.12)"
-                    />
-                  )
-                }}
+                cursor={{ fill: "rgba(148, 163, 184, 0.12)" }}
                 contentStyle={{
                   borderRadius: 16,
                   border: "1px solid #e2e8f0",
