@@ -67,43 +67,44 @@ export function SignUpPage() {
   }, [token, navigate])
 
   return (
-    <AuthLayout>
-      <AuthForm
-        title="Create your account"
-        subtitle="Bring your finance team into a single shared workspace."
-        submitLabel="Create account"
-        googleLabel="Continue with Google"
-        footerText="Already have an account?"
-        footerLinkLabel="Sign in"
-        footerLinkTo="/auth/sign-in"
-        isLoading={isLoading}
-        onSubmit={onSubmit}
-        onGoogleClick={() => toast("Not implemented")}
-      >
-        <Input
-          label="Full name"
-          type="text"
-          autoComplete="name"
-          placeholder="Alex Morgan"
-          error={errors.fullName?.message}
-          {...register("fullName")}
-        />
-        <Input
-          label="Work email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@company.com"
-          error={errors.email?.message}
-          {...register("email")}
-        />
-        <PasswordInput
-          label="Password"
-          autoComplete="new-password"
-          placeholder="••••••••"
-          error={errors.password?.message}
-          {...register("password")}
-        />
-      </AuthForm>
-    </AuthLayout>
-  )
+		<AuthLayout>
+			<AuthForm
+				title="Create your account"
+				subtitle="Bring your finance team into a single shared workspace."
+				submitLabel="Create Account"
+				googleLabel="Sign up with Google"
+				googleIconSrc="/google.png"
+				footerText="Already have an account?"
+				footerLinkLabel="Sign in"
+				footerLinkTo="/auth/sign-in"
+				isLoading={isLoading}
+				onSubmit={onSubmit}
+				onGoogleClick={() => toast('Not implemented')}
+			>
+				<Input
+					label="Full name"
+					type="text"
+					autoComplete="name"
+					placeholder="Alex Morgan"
+					error={errors.fullName?.message}
+					{...register('fullName')}
+				/>
+				<Input
+					label="Email"
+					type="email"
+					autoComplete="email"
+					placeholder="you@company.com"
+					error={errors.email?.message}
+					{...register('email')}
+				/>
+				<PasswordInput
+					label="Password"
+					autoComplete="new-password"
+					placeholder="••••••••"
+					error={errors.password?.message}
+					{...register('password')}
+				/>
+			</AuthForm>
+		</AuthLayout>
+	);
 }

@@ -33,7 +33,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       <div className={cn("space-y-2", fullWidth && "w-full")}>
         {label ? (
           <label
-            className="text-sm font-semibold text-ink-700"
+            className="text-sm font-semibold text-ink-900"
             htmlFor={inputId}
           >
             {label}
@@ -49,7 +49,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             className={cn(
-              "w-full rounded-2xl border bg-white px-4 py-3 text-sm text-ink-900 outline-none transition focus:border-ink-400 focus:ring-2 focus:ring-ink-200",
+              "w-full rounded-2xl border border-ink-100 bg-white px-4 py-3 text-sm text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-ink-300 focus:ring-2 focus:ring-ink-100",
               leftIcon && "pl-10",
               rightIcon && "pr-10",
               error ? "border-red-400 ring-1 ring-red-200" : "border-ink-200",

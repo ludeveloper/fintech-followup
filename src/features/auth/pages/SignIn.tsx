@@ -49,70 +49,77 @@ export function SignInPage() {
   const isWorking = isSubmitting || signInMutation.isPending
 
   return (
-    <AuthLayout
-      title="Welcome back"
-      subtitle="Sign in to review balances, scheduled transfers, and revenue trends."
-      footerLabel="New to the platform?"
-      footerAction="Create an account"
-      footerTo="/sign-up"
-    >
-      <form
-        className="space-y-5"
-        onSubmit={handleSubmit(onSubmit)}
-        noValidate
-      >
-        <fieldset className="space-y-4" disabled={isWorking}>
-          <InputField
-            id="email"
-            label="Work email"
-            type="email"
-            autoComplete="email"
-            error={errors.email?.message}
-            placeholder="you@company.com"
-            {...register("email")}
-          />
-          <InputField
-            id="password"
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            error={errors.password?.message}
-            placeholder="••••••••"
-            {...register("password")}
-          />
-        </fieldset>
-        <Button className="w-full" type="submit" loading={isWorking}>
-          Sign in
-        </Button>
-      </form>
-      <div className="my-6 flex items-center gap-3 text-xs text-ink-400">
-        <span className="h-px flex-1 bg-ink-100" />
-        Or continue with
-        <span className="h-px flex-1 bg-ink-100" />
-      </div>
-      <Button
-        className="w-full"
-        variant="secondary"
-        type="button"
-        icon={
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink-100 text-xs font-bold text-ink-700">
-            G
-          </span>
-        }
-        onClick={() => toast("Not implemented")}
-      >
-        Sign in with Google
-      </Button>
-      <div className="mt-6 flex items-center justify-between text-xs text-ink-400">
-        <span>Need help?</span>
-        <button
-          type="button"
-          className="font-semibold text-ink-600 hover:text-ink-800"
-          onClick={() => toast("Not implemented")}
-        >
-          Reset password
-        </button>
-      </div>
-    </AuthLayout>
-  )
+		<AuthLayout
+			title="Sign In"
+			subtitle="Sign in to review balances, scheduled transfers, and revenue trends."
+			footerLabel="Don’t have an account?"
+			footerAction="Sign up"
+			footerTo="/sign-up"
+		>
+			<form
+				className="space-y-5"
+				onSubmit={handleSubmit(onSubmit)}
+				noValidate
+			>
+				<fieldset
+					className="space-y-4"
+					disabled={isWorking}
+				>
+					<InputField
+						id="email"
+						label="Email"
+						type="email"
+						autoComplete="email"
+						error={errors.email?.message}
+						placeholder="you@company.com"
+						{...register('email')}
+					/>
+					<InputField
+						id="password"
+						label="Password"
+						type="password"
+						autoComplete="current-password"
+						error={errors.password?.message}
+						placeholder="••••••••"
+						{...register('password')}
+					/>
+				</fieldset>
+				<Button
+					className="w-full"
+					type="submit"
+					loading={isWorking}
+				>
+					Sign in
+				</Button>
+			</form>
+			<div className="my-6 flex items-center gap-3 text-xs text-ink-400">
+				<span className="h-px flex-1 bg-ink-100" />
+				Or continue with
+				<span className="h-px flex-1 bg-ink-100" />
+			</div>
+			<Button
+				className="w-full"
+				variant="secondary"
+				type="button"
+				icon={
+					<span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink-100 text-xs font-bold text-ink-700">
+						G
+					</span>
+				}
+				onClick={() => toast('Not implemented')}
+			>
+				Sign in with Google
+			</Button>
+			<div className="mt-6 flex items-center justify-between text-xs text-ink-400">
+				<span>Need help?</span>
+				<button
+					type="button"
+					className="font-semibold text-ink-600 hover:text-ink-800"
+					onClick={() => toast('Not implemented')}
+				>
+					Reset password
+				</button>
+			</div>
+		</AuthLayout>
+	);
 }

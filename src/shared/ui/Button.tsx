@@ -15,9 +15,9 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary-500 text-ink-900 hover:bg-primary-400 focus-visible:outline-primary-500",
+    "bg-[#C7E43B] text-ink-900 hover:bg-[#BCD835] focus-visible:outline-[#C7E43B]",
   secondary:
-    "bg-white text-ink-700 ring-1 ring-ink-200 hover:bg-ink-50 focus-visible:outline-ink-600",
+    "bg-white text-ink-700 ring-1 ring-ink-100 hover:bg-ink-50 focus-visible:outline-ink-300",
   ghost:
     "bg-transparent text-ink-600 hover:bg-ink-50 focus-visible:outline-ink-500",
 }
@@ -41,7 +41,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-3.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
         variantStyles[variant],
         className,
       )}

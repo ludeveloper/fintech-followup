@@ -51,35 +51,36 @@ export function SignInPage() {
   }, [token, navigate])
 
   return (
-    <AuthLayout>
-      <AuthForm
-        title="Welcome back"
-        subtitle="Sign in to monitor balances, cards, and upcoming transfers."
-        submitLabel="Sign in"
-        googleLabel="Continue with Google"
-        footerText="New to the platform?"
-        footerLinkLabel="Create an account"
-        footerLinkTo="/auth/sign-up"
-        isLoading={isLoading}
-        onSubmit={onSubmit}
-        onGoogleClick={() => toast("Not implemented")}
-      >
-        <Input
-          label="Work email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@company.com"
-          error={errors.email?.message}
-          {...register("email")}
-        />
-        <PasswordInput
-          label="Password"
-          autoComplete="current-password"
-          placeholder="••••••••"
-          error={errors.password?.message}
-          {...register("password")}
-        />
-      </AuthForm>
-    </AuthLayout>
-  )
+		<AuthLayout>
+			<AuthForm
+				title="Sign In"
+				subtitle="Sign in to monitor balances, cards, and upcoming transfers."
+				submitLabel="Sign in"
+				googleLabel="Sign in with Google"
+				googleIconSrc="/google.png"
+				footerText="Don’t have an account?"
+				footerLinkLabel="Sign up"
+				footerLinkTo="/auth/sign-up"
+				isLoading={isLoading}
+				onSubmit={onSubmit}
+				onGoogleClick={() => toast('Not implemented')}
+			>
+				<Input
+					label="Email"
+					type="email"
+					autoComplete="email"
+					placeholder="you@company.com"
+					error={errors.email?.message}
+					{...register('email')}
+				/>
+				<PasswordInput
+					label="Password"
+					autoComplete="current-password"
+					placeholder="••••••••"
+					error={errors.password?.message}
+					{...register('password')}
+				/>
+			</AuthForm>
+		</AuthLayout>
+	);
 }
