@@ -42,7 +42,8 @@ export function SignInPage() {
       toast.success("Welcome back.")
       navigate("/dashboard", { replace: true })
     } catch (error) {
-      toast.error(getErrorMessage(error))
+      const message = getErrorMessage(error)
+      toast.error(message, { id: message })
     }
   }
   const isWorking = isSubmitting || signInMutation.isPending

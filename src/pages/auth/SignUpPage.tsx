@@ -10,34 +10,51 @@ import { Input } from "../../shared/ui/Input"
 import { useRegister } from "../../features/auth/hooks"
 import { signUpSchema, type SignUpValues } from "../../features/auth/schemas"
 import { useAuth } from "../../app/providers/AuthProvider"
-import { getErrorMessage } from "../../shared/api/httpError"
+import { getErrorMessage, HttpError } from "../../shared/api/httpError"
+
+const passwordRuleMessage =
+  "Password must be at least 8 characters and include 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character."
 
 export function SignUpPage() {
   const navigate = useNavigate()
-  const { login, token } = useAuth()
+  const { token } = useAuth()
   const registerMutation = useRegister()
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    setError,
   } = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: { fullName: "", email: "", password: "" },
+    mode: "onChange",
   })
 
   const onSubmit = handleSubmit(async (values) => {
     try {
-      const response = await registerMutation.mutateAsync(values)
-      if (!response.accessToken) {
-        throw new Error("Missing access token.")
-      }
-      login(response.accessToken, {
-        fullName: response.user.fullName,
-      })
-      toast.success("Account created.")
-      navigate("/dashboard", { replace: true })
+      await registerMutation.mutateAsync(values)
+      toast.success("Account created. Please sign in.")
+      navigate("/auth/sign-in", { replace: true })
     } catch (error) {
-      toast.error(getErrorMessage(error))
+      if (error instanceof HttpError && error.status === 409) {
+        setError("email", {
+          type: "manual",
+          message: "User with that email already exists.",
+        })
+        return
+      }
+
+      const password = values.password
+      const passwordValid = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$/.test(
+        password,
+      )
+      if (!passwordValid) {
+        setError("password", { type: "manual", message: passwordRuleMessage })
+        return
+      }
+
+      const message = getErrorMessage(error)
+      toast.error(message, { id: message })
     }
   })
 

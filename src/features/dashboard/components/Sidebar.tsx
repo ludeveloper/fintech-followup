@@ -33,7 +33,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "flex h-full w-full flex-col gap-8 border-r border-ink-100 bg-white px-6 py-8",
+        "sticky top-0 flex h-screen w-full flex-col gap-8 border-r border-ink-100 bg-white px-6 py-8",
         className,
       )}
       {...props}
@@ -53,7 +53,10 @@ export function Sidebar({
           </button>
         ) : null}
       </div>
-      <nav className="flex flex-1 flex-col gap-2" aria-label="Primary">
+      <nav
+        className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto"
+        aria-label="Primary"
+      >
         {navigation.map((item) => (
           <button
             key={item.label}
@@ -79,7 +82,7 @@ export function Sidebar({
           </button>
         ))}
       </nav>
-      <div className="space-y-2">
+      <div className="mt-auto shrink-0 space-y-2">
         <button
           type="button"
           className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-ink-500 transition hover:bg-ink-50 hover:text-ink-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400"

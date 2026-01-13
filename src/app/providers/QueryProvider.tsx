@@ -9,7 +9,8 @@ import toast from "react-hot-toast"
 import { getErrorMessage } from "../../shared/api/httpError"
 
 const handleError = (error: unknown) => {
-  toast.error(getErrorMessage(error))
+  const message = getErrorMessage(error)
+  toast.error(message, { id: message })
 }
 
 const queryClient = new QueryClient({

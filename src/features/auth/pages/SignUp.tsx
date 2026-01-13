@@ -57,7 +57,8 @@ export function SignUpPage() {
       toast.success("Account created.")
       navigate("/dashboard", { replace: true })
     } catch (error) {
-      toast.error(getErrorMessage(error))
+      const message = getErrorMessage(error)
+      toast.error(message, { id: message })
     }
   }
   const isWorking = isSubmitting || signUpMutation.isPending

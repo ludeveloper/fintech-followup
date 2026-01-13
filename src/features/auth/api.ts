@@ -18,6 +18,12 @@ export type AuthResponse = {
   user: AuthUser
 }
 
+export type RegisterResponse = {
+  id: string
+  fullName: string
+  email: string
+}
+
 export type LoginPayload = {
   email: string
   password: string
@@ -34,5 +40,5 @@ export function login(payload: LoginPayload) {
 }
 
 export function register(payload: RegisterPayload) {
-  return apiPost<AuthResponse>(endpoints.auth.register(), payload)
+  return apiPost<RegisterResponse>(endpoints.auth.register(), payload)
 }

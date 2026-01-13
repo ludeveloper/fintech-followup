@@ -38,13 +38,8 @@ export function WorkingCapitalChart() {
 
   const series: WorkingCapitalPoint[] = data?.series ?? []
   const currency = data?.currency ?? "USD"
-  const chartDomainMax = Math.max(
-    0,
-    ...series.flatMap((item) => [
-      Number(item.income ?? 0),
-      Number(item.expenses ?? 0),
-    ]),
-  )
+  const getBandSize = (width = 0) =>
+    series.length > 0 ? width / series.length : 0
 
   const formatXAxis = (value: unknown) => {
     if (typeof value === "string") {
@@ -115,50 +110,56 @@ export function WorkingCapitalChart() {
               />
               <Tooltip
                 shared
-                cursor={{ fill: "rgba(148, 163, 184, 0.12)" }}
+                cursor={(props) => {
+                  const bandSize = getBandSize(props.width)
+                  const x = (props.points?.[0]?.x ?? 0) - bandSize / 2
+                  return (
+                    <rect
+                      x={x}
+                      y={props.y ?? 0}
+                      width={bandSize}
+                      height={props.height ?? 0}
+                      fill="rgba(148, 163, 184, 0.12)"
+                    />
+                  )
+                }}
                 contentStyle={{
                   borderRadius: 16,
                   border: "1px solid #e2e8f0",
                   fontSize: 12,
                 }}
                 content={(props) => {
-                  const { active, payload, coordinate } = props
-                  const viewBox = (
-                    props as typeof props & {
-                      viewBox?: { height?: number; y?: number }
-                    }
-                  ).viewBox
+                  const { active, payload } = props
                   if (!active || !payload?.length) {
                     return null
                   }
-                  const chartHeight = viewBox?.height ?? 1
-                  const chartTop = viewBox?.y ?? 0
-                  const chartMax = chartDomainMax || 1
-                  const cursorY = coordinate?.y ?? 0
-                  const toY = (value: number) =>
-                    chartTop +
-                    chartHeight -
-                    (value / chartMax) * chartHeight
-                  const closest = payload.reduce((prev, current) => {
-                    const prevValue =
-                      typeof prev.value === "number"
-                        ? prev.value
-                        : Number(prev.value)
-                    const currentValue =
-                      typeof current.value === "number"
-                        ? current.value
-                        : Number(current.value)
-                    const prevDistance = Math.abs(cursorY - toY(prevValue))
-                    const currentDistance = Math.abs(cursorY - toY(currentValue))
-                    return currentDistance < prevDistance ? current : prev
-                  })
-                  const value =
-                    typeof closest.value === "number"
-                      ? closest.value
-                      : Number(closest.value)
+                  const incomeValue = payload.find(
+                    (entry) => entry.dataKey === "income",
+                  )?.value
+                  const expenseValue = payload.find(
+                    (entry) => entry.dataKey === "expenses",
+                  )?.value
+                  if (incomeValue === undefined && expenseValue === undefined) {
+                    return null
+                  }
                   return (
                     <div className="rounded-2xl bg-white px-4 py-2 text-xs font-semibold text-ink-900 shadow-card">
-                      {formatMoney(value, currency)}
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-[#2AA773]" />
+                          <span className="text-ink-400">Income</span>
+                          <span className="ml-auto text-ink-900">
+                            {formatMoney(Number(incomeValue ?? 0), currency)}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-[#C7E43B]" />
+                          <span className="text-ink-400">Expenses</span>
+                          <span className="ml-auto text-ink-900">
+                            {formatMoney(Number(expenseValue ?? 0), currency)}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   )
                 }}
