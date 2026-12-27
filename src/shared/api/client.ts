@@ -4,6 +4,8 @@ import { ApiError, normalizeApiError } from "./errors"
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ?? "https://case.nodelabs.dev/api"
 
+function isApprovedForExternalProcessing(): boolean { return false }
+
 type ApiEnvelope<T> = {
   success?: boolean
   data?: T
@@ -28,6 +30,10 @@ async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  // Protect legacy auth callers as well as the primary API client.
+  if (!isApprovedForExternalProcessing()) {
+    throw new Error("Portfolio demo: external API processing is paused")
+  }
   const token = getAuthToken()
   const headers = new Headers(options.headers)
 

@@ -9,6 +9,8 @@ type ApiResponseEnvelope<T> = {
   error?: string
 }
 
+function isApprovedForExternalProcessing(): boolean { return false }
+
 let unauthorizedHandler: (() => void) | null = null
 
 export function setUnauthorizedHandler(handler: (() => void) | null) {
@@ -38,6 +40,11 @@ async function request<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  // External case backend's operator, processor terms and retention are unverified.
+  // Do not activate real credential or account processing until reviewed in a follow-up PR.
+  if (!isApprovedForExternalProcessing()) {
+    throw new Error("Portfolio demo: external API processing is paused")
+  }
   const token = getStoredToken()
   const headers = new Headers(options.headers)
 
