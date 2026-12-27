@@ -27,8 +27,6 @@ export function AuthForm({
 	footerLinkLabel,
 	footerLinkTo,
 	isLoading,
-	onSubmit,
-	onGoogleClick,
 	children,
 }: AuthFormProps) {
 	return (
@@ -49,17 +47,18 @@ export function AuthForm({
 
 			<form
 				className="space-y-5"
-				onSubmit={onSubmit}
+				onSubmit={(event) => event.preventDefault()}
 				noValidate
 			>
 				<fieldset
 					className="space-y-4"
-					disabled={isLoading}
+					disabled={true}
 				>
 					{children}
 				</fieldset>
 				<Button
 					type="submit"
+					disabled
 					className="w-full"
 					isLoading={isLoading}
 				>
@@ -69,9 +68,9 @@ export function AuthForm({
 
 			<Button
 				type="button"
+				disabled
 				variant="secondary"
 				className="w-full"
-				onClick={onGoogleClick}
 				leftIcon={
 					googleIconSrc ? (
 						<img

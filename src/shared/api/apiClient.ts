@@ -1,3 +1,4 @@
+import { isApprovedForExternalProcessing } from "./processingGate"
 import { STORAGE_KEYS } from "../constants/storageKeys"
 import { API_BASE_URL } from "./endpoints"
 import { HttpError, normalizeHttpError } from "./httpError"
@@ -38,6 +39,11 @@ async function request<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  // External case backend's operator, processor terms and retention are unverified.
+  // Do not activate real credential or account processing until reviewed in a follow-up PR.
+  if (!isApprovedForExternalProcessing()) {
+    throw new Error("Portfolio demo: external API processing is paused")
+  }
   const token = getStoredToken()
   const headers = new Headers(options.headers)
 

@@ -1,3 +1,4 @@
+import { isApprovedForExternalProcessing } from "../../shared/api/processingGate"
 import type { ReactNode } from "react"
 import { createContext, useContext, useEffect, useMemo, useReducer } from "react"
 import { STORAGE_KEYS } from "../../shared/constants/storageKeys"
@@ -36,7 +37,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 }
 
 function initAuthState(): AuthState {
-  if (typeof window === "undefined") {
+  if (!isApprovedForExternalProcessing() || typeof window === "undefined") {
     return { token: null, user: null }
   }
   const token = localStorage.getItem(STORAGE_KEYS.authToken)
@@ -69,6 +70,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       token: state.token,
       user: state.user,
       login: (token: string, user?: StoredUser | null) => {
+        if (!isApprovedForExternalProcessing()) return
         localStorage.setItem(STORAGE_KEYS.authToken, token)
         if (user) {
           localStorage.setItem(STORAGE_KEYS.authUser, JSON.stringify(user))

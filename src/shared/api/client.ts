@@ -1,3 +1,4 @@
+import { isApprovedForExternalProcessing } from "./processingGate"
 import { getAuthToken } from "../utils/auth"
 import { ApiError, normalizeApiError } from "./errors"
 
@@ -28,6 +29,10 @@ async function apiRequest<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  // Protect legacy auth callers as well as the primary API client.
+  if (!isApprovedForExternalProcessing()) {
+    throw new Error("Portfolio demo: external API processing is paused")
+  }
   const token = getAuthToken()
   const headers = new Headers(options.headers)
 
