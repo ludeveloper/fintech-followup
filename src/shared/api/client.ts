@@ -1,10 +1,9 @@
+import { isApprovedForExternalProcessing } from "./processingGate"
 import { getAuthToken } from "../utils/auth"
 import { ApiError, normalizeApiError } from "./errors"
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ?? "https://case.nodelabs.dev/api"
-
-function isApprovedForExternalProcessing(): boolean { return false }
 
 type ApiEnvelope<T> = {
   success?: boolean

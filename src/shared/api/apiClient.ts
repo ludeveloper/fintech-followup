@@ -1,3 +1,4 @@
+import { isApprovedForExternalProcessing } from "./processingGate"
 import { STORAGE_KEYS } from "../constants/storageKeys"
 import { API_BASE_URL } from "./endpoints"
 import { HttpError, normalizeHttpError } from "./httpError"
@@ -8,8 +9,6 @@ type ApiResponseEnvelope<T> = {
   message?: string
   error?: string
 }
-
-function isApprovedForExternalProcessing(): boolean { return false }
 
 let unauthorizedHandler: (() => void) | null = null
 
